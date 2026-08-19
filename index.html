@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteCreator - Creează-ți site-ul</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #07111f;
+    color: white;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+
+nav {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #8064ff;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #293b57;
+    padding: 10px 18px;
+    border-radius: 10px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    max-width: 900px;
+    margin: 80px auto 100px;
+    padding: 20px;
+}
+
+.badge {
+    display: inline-block;
+    background: #101f38;
+    border: 1px solid #2b3e60;
+    padding: 8px 15px;
+    border-radius: 50px;
+    color: #bdc8ff;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #8265ff, #27d9ac);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #9ba9be;
+    font-size: 18px;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.main-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #7657ff, #987cff);
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* PACHETE */
+
+.packages {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title p {
+    color: #9078ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-top: 8px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    background: linear-gradient(180deg, #102039, #0b1729);
+    border: 1px solid #223451;
+    border-radius: 22px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #7657ff;
+}
+
+.card.premium {
+    border-color: #7657ff;
+}
+
+.popular {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: #7657ff;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 27px;
+}
+
+.price {
+    font-size: 50px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.price small {
+    font-size: 18px;
+    color: #9ba9be;
+}
+
+.card-description {
+    color: #9ba9be;
+    min-height: 55px;
+}
+
+.card ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.card li {
+    margin: 12px 0;
+    color: #dce5f4;
+}
+
+.choose-button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 11px;
+    background: #15243b;
+    border: 1px solid #2b3d59;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.choose-button:hover {
+    background: #7657ff;
+}
+
+.card.premium .choose-button {
+    background: #7657ff;
+}
+
+/* FORMULAR */
+
+.order {
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.order-info {
+    padding-top: 20px;
+}
+
+.order-info .small-title {
+    color: #9078ff;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.order-info h2 {
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.order-info p {
+    color: #9ba9be;
+}
+
+form {
+    background: #0d1b2e;
+    border: 1px solid #223451;
+    padding: 28px;
+    border-radius: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 17px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 13px;
+    background: #091525;
+    border: 1px solid #293b57;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #8064ff;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+form .main-button {
+    width: 100%;
+}
+
+.success {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #123d34;
+    border: 1px solid #1d8069;
+    border-radius: 10px;
+    color: #8ff0d4;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    border-top: 1px solid #18273c;
+    padding: 30px;
+    color: #718098;
+    font-size: 13px;
+}
+
+/* TELEFON */
+
+@media (max-width: 800px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .order {
+        grid-template-columns: 1fr;
+        margin-top: 60px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        Site<span>Creator</span>
+    </div>
+
+    <a href="#pachete" class="nav-button">
+        Vezi pachetele
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="badge">
+        🚀 Creează-ți site-ul simplu și rapid
+    </div>
+
+    <h1>
+        Creează-ți propriul site
+        <br>
+        <span>în funcție de bugetul tău.</span>
+    </h1>
+
+    <p>
+        Alege pachetul potrivit pentru tine și spune-ne
+        ce fel de site îți dorești. Noi ne ocupăm de restul.
+    </p>
+
+    <a href="#pachete" class="main-button">
+        Alege un pachet →
+    </a>
+
+</section>
+
+
+<!-- PACHETE -->
+
+<section class="packages" id="pachete">
+
+    <div class="section-title">
+
+        <p>PREȚURI SIMPLE</p>
+
+        <h2>
+            Alege pachetul potrivit
+        </h2>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- GRATUIT -->
+
+        <div class="card">
+
+            <div class="icon">
+                🆓
+            </div>
+
+            <h3>
+                Test
+            </h3>
+
+            <div class="price">
+                0 <small>lei</small>
+            </div>
+
+            <p class="card-description">
+                Încearcă ideea de site fără să plătești.
+            </p>
+
+            <ul>
+
+                <li>✓ Site demonstrativ</li>
+                <li>✓ Design de bază</li>
+                <li>✓ Funcții simple</li>
+                <li>✓ Perfect pentru testare</li>
+
+            </ul>
+
+            <button
+                class="choose-button"
+                onclick="alegePachet('Test - Gratuit')">
+
+                Alege gratuit
+
+            </button>
+
+        </div>
+
+
+        <!-- 100 LEI -->
+
+        <div class="card premium">
+
+            <div class="popular">
+                CEL MAI ALES
+            </div>
+
+            <div class="icon">
+                💰
+            </div>
+
+            <h3>
+                Standard
+            </h3>
+
+            <div class="price">
+                100 <small>lei</small>
+            </div>
+
+            <p class="card-description">
+                O soluție completă pentru un site modern.
+            </p>
+
+            <ul>
+
+                <li>✓ Site complet</li>
+                <li>✓ Design modern</li>
+                <li>✓ Pagini personalizate</li>
+                <li>✓ Formular de contact</li>
+
+            </ul>
+
+            <button
+                class="choose-button"
+                onclick="alegePachet('Standard - 100 lei')">
+
+                Alege Standard
+
+            </button>
+
+        </div>
+
+
+        <!-- 500 LEI -->
+
+        <div class="card">
+
+            <div class="icon">
+                🚀
+            </div>
+
+            <h3>
+                Premium
+            </h3>
+
+            <div class="price">
+                500 <small>lei</small>
+            </div>
+
+            <p class="card-description">
+                Pentru un site profesional și personalizat.
+            </p>
+
+            <ul>
+
+                <li>✓ Design premium</li>
+                <li>✓ Mai multe pagini</li>
+                <li>✓ Funcții personalizate</li>
+                <li>✓ Optimizare telefon + PC</li>
+
+            </ul>
+
+            <button
+                class="choose-button"
+                onclick="alegePachet('Premium - 500 lei')">
+
+                Alege Premium
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMANDA -->
+
+<section class="order" id="comanda">
+
+    <div class="order-info">
+
+        <div class="small-title">
+            URMĂTORUL PAS
+        </div>
+
+        <h2>
+            Spune-ne ce site vrei.
+        </h2>
+
+        <p>
+            Completează formularul și pregătește cererea
+            pentru site-ul tău.
+        </p>
+
+        <br>
+
+        <p>
+            După trimitere se va deschide aplicația ta
+            de email cu toate informațiile completate.
+        </p>
+
+    </div>
+
+
+    <form id="orderForm">
+
+        <label>
+            Nume
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Numele tău"
+                required>
+        </label>
+
+
+        <label>
+            Email
+
+            <input
+                type="email"
+                id="email"
+                placeholder="email@exemplu.ro"
+                required>
+        </label>
+
+
+        <label>
+            Pachet
+
+            <select id="package">
+
+                <option>
+                    Test - Gratuit
+                </option>
+
+                <option>
+                    Standard - 100 lei
+                </option>
+
+                <option>
+                    Premium - 500 lei
+                </option>
+
+            </select>
+
+        </label>
+
+
+        <label>
+            Ce fel de site dorești?
+
+            <textarea
+                id="details"
+                placeholder="Ex: magazin online, site pentru firmă, portofoliu, gaming etc."
+                required></textarea>
+
+        </label>
+
+
+        <button
+            type="submit"
+            class="main-button">
+
+            Trimite cererea ✨
+
+        </button>
+
+        <div class="success" id="success">
+            Cererea a fost pregătită! Se deschide emailul...
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 SiteCreator · Site-uri pentru orice buget
+
+</footer>
+
+
+<script>
+
+/*
+====================================================
+IMPORTANT:
+SCHIMBĂ EMAILUL DE MAI JOS CU EMAILUL TĂU.
+====================================================
+*/
+
+const EMAILUL_TAU = "contact@sitecreator.ro";
+
+
+/*
+Alege automat pachetul
+*/
+
+function alegePachet(pachet) {
+
+    document.getElementById("package").value = pachet;
+
+    document.getElementById("comanda").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/*
+Trimitere formular
+*/
+
+document
+.getElementById("orderForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const nume =
+        document.getElementById("name").value;
+
+    const email =
+        document.getElementById("email").value;
+
+    const pachet =
+        document.getElementById("package").value;
+
+    const detalii =
+        document.getElementById("details").value;
+
+
+    const subiect =
+        "Comandă site - " + pachet;
+
+
+    const mesaj =
+`Salut!
+
+Am primit următoarea cerere pentru un site.
+
+Nume: ${nume}
+
+Email: ${email}
+
+Pachet ales: ${pachet}
+
+Detalii site:
+${detalii}
+
+Mulțumesc!`;
+
+
+    document.getElementById("success").style.display = "block";
+
+
+    /*
+    Deschide aplicația de email
+    */
+
+    const mailto =
+        "mailto:" +
+        EMAILUL_TAU +
+        "?subject=" +
+        encodeURIComponent(subiect) +
+        "&body=" +
+        encodeURIComponent(mesaj);
+
+
+    setTimeout(function() {
+
+        window.location.href = mailto;
+
+    }, 800);
+
+});
+
+</script>
+
+</body>
+</html>
